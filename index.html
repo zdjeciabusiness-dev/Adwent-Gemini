@@ -35,7 +35,6 @@
       overflow-x: hidden;
     }
 
-    /* Śnieżynki w tle */
     .snow-bg {
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
@@ -140,12 +139,6 @@
       border: 1px solid rgba(230, 184, 76, 0.4);
     }
 
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    /* Siatka kalendarza 3 - 27 grudnia */
     .calendar-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -164,7 +157,6 @@
       justify-content: center;
       font-weight: 700;
       font-size: 1rem;
-      position: relative;
     }
 
     .day-box.current {
@@ -191,29 +183,13 @@
       margin-top: 2px;
     }
 
-    /* Duża karta przydzielonego zadania */
     .assigned-box {
       text-align: center;
       padding: 24px 16px;
       background: rgba(0, 0, 0, 0.25);
       border-radius: 14px;
-      border: 2px solid var(--green-check);
+      border: 2px solid var(--gold);
       margin: 15px 0;
-    }
-
-    .check-circle {
-      width: 60px;
-      height: 60px;
-      background: var(--green-check);
-      color: #072613;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      font-weight: 900;
-      margin: 0 auto 12px auto;
-      box-shadow: 0 0 20px rgba(46, 204, 113, 0.5);
     }
 
     .task-code-big {
@@ -230,7 +206,6 @@
       line-height: 1.5;
     }
 
-    /* Ekran ładowania 6 sekund */
     .loader-wrapper {
       text-align: center;
       padding: 40px 10px;
@@ -250,7 +225,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Box z przytykiem */
     .roast-box {
       background: rgba(158, 27, 36, 0.35);
       border-left: 4px solid #ff6b6b;
@@ -269,7 +243,6 @@
       margin: 12px 0;
     }
 
-    /* Lista wszystkich 60 zadań */
     .cat-header {
       background: var(--red-festive);
       padding: 10px 14px;
@@ -310,7 +283,6 @@
       cursor: pointer;
     }
 
-    /* Dolna nawigacja */
     nav {
       position: fixed;
       bottom: 0;
@@ -341,7 +313,6 @@
       color: var(--gold);
     }
 
-    /* Modal potwierdzenia losowania */
     .modal-overlay {
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
@@ -383,7 +354,6 @@
 
   <div class="container" id="appContainer"></div>
 
-  <!-- Modal ostrzeżenia przy losowaniu -->
   <div class="modal-overlay hidden" id="randomModal">
     <div class="modal-content">
       <h2>⚠️ Uwaga!</h2>
@@ -400,7 +370,6 @@
   </nav>
 
   <script>
-    // --- BAZA ZADAŃ ---
     const CATEGORIES = {
       A: { name: "A. Zadania na kartce 📝", cost: 30 },
       B: { name: "B. Zadania praktyczne 🚶", cost: 20 },
@@ -411,7 +380,6 @@
     };
 
     const ALL_TASKS = [
-      // Kategoria A
       { id: "A1", cat: "A", text: "Napisz kartkę świąteczną do swojej przyszłej dziewczyny. Niech będzie szczera, ciepła i naturalna.", goal: "To ćwiczenie uczy nazywania własnych uczuć i intencji na papierze. Pozwala określić, jakiego ciepła szukasz w relacji. Dzięki temu łatwiej będzie Ci okazywać autentyczność w prawdziwym życiu." },
       { id: "A2", cat: "A", text: "Wypisz 10 tematów, o których mógłbyś rozmawiać z dziewczyną podczas pierwszego spotkania.", goal: "Przygotowanie bazy tematów zdejmuje presję i lęk przed niezręczną ciszą. Uczy też kierowania rozmowy na ciekawe, angażujące tory. W efekcie na spotkaniu poczujesz się znacznie pewniej." },
       { id: "A3", cat: "A", text: "Napisz krótką wiadomość, w której zapraszasz koleżankę na wspólny spacer.", goal: "Trening formułowania zaproszeń bez nadmiernego spinania się uczy lekkości w komunikacji. Pokazuje, że propozycja spotkania może być prosta i naturalna. To buduje nawyk przejmowania inicjatywy." },
@@ -425,7 +393,6 @@
       { id: "A11", cat: "A", text: "Przygotuj 3 odpowiedzi na sytuację, w której rozmowa na chwilę się urywa. Tak, żeby naturalnie ją podtrzymać.", goal: "Cisza w rozmowie jest naturalna, ale często wywołuje niepotrzebną panikę. Posiadanie awaryjnych sposobów na zmianę tematu daje poczucie kontroli i spokoju. Dzięki temu nie uciekasz z interakcji przy pierwszym zacięciu." },
       { id: "A12", cat: "A", text: "Napisz krótką wiadomość, w której proponujesz komuś wspólne wyjście na kawę, herbatę lub spacer – bez presji i bez oczekiwania konkretnej odpowiedzi.", goal: "Ćwiczenie uczy stawiania propozycji w sposób wolny od desperacji i nacisku. Dajesz drugiej osobie przestrzeń na swobodną decyzję, co buduje zaufanie. To jedna z najbardziej atrakcyjnych cech w komunikacji." },
 
-      // Kategoria B
       { id: "B1", cat: "B", text: "Zapytaj nieznajomą osobę o godzinę.", goal: "To proste zadanie oswaja lęk przed podejściem do obcego człowieka w przestrzeni publicznej. Uczy, że krótka interakcja jest całkowicie bezpieczna i normalna. To pierwszy krok do swobody w nawiązywaniu kontaktów." },
       { id: "B2", cat: "B", text: "Zapytaj pracownika sklepu, gdzie znajdziesz konkretny produkt.", goal: "Ćwiczysz jasne i spokojne formułowanie próśb w codziennych sytuacjach. Oswajasz głos i kontakt z nieznajomymi bez żadnego ryzyka odrzucenia. Buduje to naturalną pewność siebie w miejscach publicznych." },
       { id: "B3", cat: "B", text: "Podziękuj komuś za drobną pomoc i nawiąż przy tym kontakt wzrokowy.", goal: "Kontakt wzrokowy połączony z uśmiechem i podziękowaniem buduje otwartą, pewną siebie postawę. Uczy obecności w chwili i okazywania szacunku rozmówcy. Takie mikro-nawyki procentują w każdej rozmowie z dziewczyną." },
@@ -439,7 +406,6 @@
       { id: "B11", cat: "B", text: "W trakcie rozmowy z nieznajomą osobą postaraj się nie kończyć jej natychmiast po uzyskaniu odpowiedzi.", goal: "Zazwyczaj z lęku uciekamy z rozmowy, gdy tylko dostaniemy informację. To zadanie uczy wytrzymania kilku sekund dłużej i dodania krótkiego komentarza. Dzięki temu uczysz się płynnie podtrzymywać kontakt." },
       { id: "B12", cat: "B", text: "Przeprowadź krótką, około dwuminutową rozmowę z osobą, której wcześniej nie znałeś.", goal: "Dwie minuty to czas, w którym trzeba już wykazać się umiejętnością słuchania i zadawania pytań. To sprawdzian wszystkich mniejszych kroków w bezpiecznych warunkach. Po takim sukcesie próg stresu przed rozmową wyraźnie spada." },
 
-      // Kategoria C
       { id: "C1", cat: "C", text: "Przeprowadź rozmowę z AI, która odgrywa dziewczynę poznaną na wspólnym wydarzeniu. Spróbuj naturalnie rozpocząć znajomość.", goal: "Symulacja pozwala przetestować różne sposoby zagajenia bez stresu przed oceną. Uczysz się wykorzystywać wspólny kontekst wydarzenia jako naturalny pretekst do rozmowy. To bezpieczny poligon przed prawdziwymi sytuacjami." },
       { id: "C2", cat: "C", text: "Przećwicz rozmowę na czacie z dziewczyną, którą znasz ze szkoły, ale dotychczas niewiele rozmawialiście.", goal: "Ćwiczysz przechodzenie od luźnej znajomości do bardziej angażującej wymiany wiadomości. Uczysz się, jak pisać lekko, ciekawie i nie brzmieć jak na przesłuchaniu. Zyskujesz gotowe wzorce do wykorzystania w rzeczywistości." },
       { id: "C3", cat: "C", text: "Poproś AI o odegranie sytuacji, w której dziewczyna odpowiada Ci krótko. Spróbuj podtrzymać rozmowę bez zasypywania jej pytaniami.", goal: "Krótkie odpowiedzi często wywołują panikę i serię nerwowych pytań. Tutaj uczysz się dawać od siebie ciekawą obserwację lub historię, by rozkręcić drugą stronę. Zyskujesz umiejętność prowadzenia rozmowy bez presji." },
@@ -453,7 +419,6 @@
       { id: "C11", cat: "C", text: "Odegraj sytuację, w której dziewczyna odmawia wspólnego wyjścia. Odpowiedz spokojnie i z szacunkiem, bez obrażania się.", goal: "Umiejętność przyjęcia odmowy z klasą i luzem świadczy o ogromnej dojrzałości emocjonalnej. Oswajasz lęk przed słowem „nie” i widzisz, że nie uderza ono w Twoją wartość. Taka postawa budzi ogromny szacunek." },
       { id: "C12", cat: "C", text: "Przeprowadź z AI symulację 10-minutowej rozmowy na pierwszym spotkaniu. Niech AI na koniec oceni naturalność, zainteresowanie drugą osobą i umiejętność słuchania.", goal: "Dłuższa symulacja pozwala połączyć wszystkie umiejętności: zagajenie, słuchanie, opowiadanie o sobie i poczucie humoru. Informacja zwrotna pokaże Ci, co już robisz świetnie, a co warto dopracować. To świetny sprawdzian gotowości." },
 
-      // Kategoria D
       { id: "D1", cat: "D", text: "Jeśli podczas przerwy szkolnej ktoś stoi samotnie, przywitaj się i zapytaj, jak mija dzień.", goal: "Zauważanie osób stojących z boku uczy empatii i inicjatywy. Dla drugiej osoby może to być bardzo miły gest, a dla Ciebie okazja do bezstresowej rozmowy. Budujesz w ten sposób reputację otwartego, życzliwego człowieka." },
       { id: "D2", cat: "D", text: "Jeśli dziewczyna z Twojego otoczenia wspomni o interesującym wydarzeniu, zapytaj ją o szczegóły.", goal: "Podchwytywanie wątków z rozmowy pokazuje, że naprawdę słuchasz, a nie tylko czekasz na swoją kolej. Dziewczyny bardzo doceniają, gdy ktoś interesuje się ich przeżyciami. To naturalny sposób na pogłębienie zwykłej pogawędki." },
       { id: "D3", cat: "D", text: "Jeśli ktoś opowiada Ci o swoim weekendzie, zadaj przynajmniej jedno pytanie uzupełniające.", goal: "Jedno dodatkowe pytanie potrafi zamienić zdawkową wymianę uprzejmości w ciekawą rozmowę. Uczysz się drążyć temat z życzliwą ciekawością. Dzięki temu rozmówca chętniej się przed Tobą otwiera." },
@@ -467,7 +432,6 @@
       { id: "D11", cat: "D", text: "Jeśli rozmowa z kimś dobrze się układa, nie uciekaj z niej z powodu obawy, że za chwilę zabraknie Ci tematów.", goal: "Ucieczka w najlepszym momencie ze strachu przed porażką blokuje rozwój relacji. Uczysz się ufać sobie i zostawać w interakcji tak długo, jak jest przyjemna. Przekonujesz się, że tematy pojawiają się same." },
       { id: "D12", cat: "D", text: "Jeśli masz okazję dołączyć do grupowej rozmowy, w której uczestniczy również dziewczyna, włącz się naturalnie i przedstaw własną opinię.", goal: "Zabieranie głosu w grupie uczy odwagi i buduje Twoją pozycję towarzyską. Pokazujesz, że masz własne zdanie i potrafisz je kulturalnie wyrazić. To świetny sposób, by dać się zauważyć bez sztucznego popisywania się." },
 
-      // Kategoria E
       { id: "E1", cat: "E", text: "Uśmiechnij się naturalnie do 3 dziewczyn, z którymi mijasz się w codziennych sytuacjach, jeśli kontakt wzrokowy pojawi się samoczynnie.", goal: "Szczery, lekki uśmiech to najbardziej uniwersalny sygnał życzliwości i otwartości. Oswaja kontakt wzrokowy i zdejmuje napięcie z twarzy. Uczysz się wysyłać pozytywne sygnały niewerbalne bez żadnego wysiłku." },
       { id: "E2", cat: "E", text: "Powiedz „cześć” dziewczynie, z którą dotychczas wymieniałeś jedynie spojrzenia.", goal: "Przejście od samego kontaktu wzrokowego do pierwszego słowa przełamuje lody. Pokazuje odwagę i naturalną serdeczność, co często spotyka się z bardzo miłą reakcją. To otwiera drzwi do przyszłych rozmów." },
       { id: "E3", cat: "E", text: "Zadaj koleżance jedno niezobowiązujące pytanie dotyczące szkoły.", goal: "Pytanie o sprawę szkolną jest całkowicie bezpieczne i naturalne, więc minimalizuje stres. Pozwala oswoić swój głos w rozmowie z dziewczyną i przełamać pierwszą barierę. Od takich małych kroków zaczynają się najlepsze znajomości." },
@@ -478,7 +442,6 @@
       { id: "E8", cat: "E", text: "Znajdź naturalną okazję, aby powiedzieć koleżance coś miłego, np. docenić jej pomysł, poczucie humoru lub pomoc.", goal: "Docenienie dziewczyny za jej bystrość, humor lub życzliwość działa znacznie lepiej niż oklepane komplementy. Sprawiasz jej autentyczną radość i budujesz bardzo pozytywną więź. Uczysz się wyrażać sympatię w dojrzały sposób." },
       { id: "E9", cat: "E", text: "Jeśli masz już z jakąś dziewczyną dobry kontakt, zaproponuj jej wspólne, niezobowiązujące wyjście, np. spacer po szkole lub spotkanie w grupie.", goal: "To przeniesienie znajomości ze szkolnego korytarza do świata prywatnego. Propozycja wspólnego spaceru jest lekka, nie generuje presji i pozwala lepiej się poznać. To kluczowy krok w budowaniu bliższej relacji." },
 
-      // Kategoria F
       { id: "F1", cat: "F", text: "Zastanów się, co mógłbyś ulepszyć w swojej codziennej rutynie, aby stać się lepszą wersją siebie.", goal: "Praca nad własnymi nawykami bezpośrednio przekłada się na Twoją samoocenę i energię. Kiedy dbasz o siebie i swój rozwój, naturalnie stajesz się bardziej pewny siebie w relacjach z innymi. To inwestycja, która zawsze procentuje." },
       { id: "F2", cat: "F", text: "Przez 5 minut ćwicz mówienie na głos o swoim dniu, tak jakbyś opowiadał o nim nowo poznanej osobie.", goal: "Trening mówienia na głos poprawia dykcję, płynność i organizację myśli. Dzięki temu w prawdziwej rozmowie nie zacinasz się i nie szukasz nerwowo słów. Oswajasz brzmienie własnego głosu w dłuższej wypowiedzi." },
       { id: "F3", cat: "F", text: "Wypisz 10 rzeczy, które możesz zaoferować drugiej osobie w zdrowej relacji.", goal: "Uświadomienie sobie własnych atutów – takich jak lojalność, poczucie humoru czy wsparcie – leczy z kompleksów. Wchodzisz w relacje z pozycji osoby wartościowej, a nie kogoś, kto tylko prosi o uwagę. To zmienia całą Twoją postawę." },
@@ -486,14 +449,13 @@
       { id: "F5", cat: "F", text: "Przećwicz przed lustrem naturalne przedstawienie się i opowiedzenie kilku zdań o sobie.", goal: "Obserwacja własnej mimiki i postawy pozwala wyłapać niepotrzebne spięcie. Uczysz się łączyć spokojny głos z otwartym wyrazem twarzy i uśmiechem. Dzięki temu pierwsze wrażenie, jakie robisz, staje się o wiele lepsze." },
       { id: "F6", cat: "F", text: "Przez jeden dzień postaraj się nie analizować nadmiernie tego, jak jesteś odbierany przez innych.", goal: "Nadmierne analizowanie każdego słowa paraliżuje naturalność i odbiera radość z rozmowy. Ten dzień uczy odpuszczania kontroli i bycia tu i teraz. Zauważysz, że bez ciągłego oceniania siebie rozmawia się znacznie lżej." },
       { id: "F7", cat: "F", text: "Wypisz 5 swoich zainteresowań, o których potrafisz opowiadać z prawdziwym entuzjazmem.", goal: "Ludzie lgną do osób, które mają w sobie iskierkę pasji, niezależnie od tego, czego ona dotyczy. Zidentyfikowanie swoich mocnych tematów daje Ci gotową bazę, w której zawsze czujesz się pewnie. To Twoje naturalne paliwo w rozmowach." },
-      { id: "F8", cat: "F", text: "Przez 10 minut ćwicz opowiadanie krótkiej historii ze swojego życia, dbając o płynność wypowiedzi.", goal: "Umiejętność ciekawego opowiadania anegdot to jedna z najlepszych umiejętności towarzyskich. Ćwiczysz budowanie napięcia, detale i puentę, zamiast ucinać historię w połowie. Dzięki temu stajesz się angażującym rozmówcą." },
+      { id: "F8", cat: "F", text: "Przez 10 minut ćwicz opowiadanie krótkiej historii ze swoim życiu, dbając o płynność wypowiedzi.", goal: "Umiejętność ciekawego opowiadania anegdot to jedna z najlepszych umiejętności towarzyskich. Ćwiczysz budowanie napięcia, detale i puentę, zamiast ucinać historię w połowie. Dzięki temu stajesz się angażującym rozmówcą." },
       { id: "F9", cat: "F", text: "Zastanów się, jak reagujesz na krytykę, odmowę lub brak zainteresowania. Przygotuj sobie zdrowe sposoby reagowania.", goal: "Odporność psychiczna sprawia, że ewentualne niepowodzenia nie podcinają Ci skrzydeł. Uczysz się oddzielać czyjąś decyzję od własnej wartości jako człowieka. Dzięki temu podejmujesz próby bez paraliżującego strachu." },
       { id: "F10", cat: "F", text: "Przez cały dzień zwracaj uwagę na swoją mowę ciała: naturalną postawę, kontakt wzrokowy i spokojny sposób mówienia.", goal: "Wyprostowana sylwetka i spokojny oddech wysyłają sygnał pewności siebie nie tylko otoczeniu, ale i Twojemu mózgowi. Dobra mowa ciała potrafi obniżyć poziom stresu jeszcze zanim wypowiesz pierwsze słowo." },
       { id: "F11", cat: "F", text: "Wypisz 5 rzeczy, które sprawiają, że jesteś interesującym rozmówcą – nie muszą być wyjątkowe ani imponujące.", goal: "Często wydaje nam się, że trzeba być gwiazdą, by kogoś zainteresować, co jest nieprawdą. Docenienie w sobie uważności, poczucia humoru czy ciekawości świata buduje zdrową pewność siebie. Zaczynasz lubić siebie jako rozmówcę." },
-      { id: "F12", cat: "F", text: "Na koniec dnia napisz krótkie podsumowanie: co zrobiłeś dobrze, czego się nauczyłeś i co chciałbyś poprawić jutro.", goal: "Regularna autorefleksja pozwala dostrzec postępy, które na co dzień łatwo przeoczyć. Uczy wyciągania wniosków bez samokrytyki i wzmacnia motywację do dalszego działania. To nawyk ludzi, którzy realnie rozwijają swoje umiejętności." }
+      { id: "F12", cat: "F", text: "Na koniec dnia napisz krótkie podsumowanie: co zrobiłeś dobrze, czego się nauczyłeś i co chciałbyś poprawić jutro.", goal: "Regularna autorefleksja pozwala dostrzec postępy, które na co dzień łatwo przeoczyć. Uczysz się wyciągania wniosków bez samokrytyki i wzmacnia motywację do dalszego działania. To nawyk ludzi, którzy realnie rozwijają swoje umiejętności." }
     ];
 
-    // Baza ironicznych przytyków (zawsze inny!)
     const ROAST_TEMPLATES = [
       (t) => `I Ty chcesz być w związku z dziewczyną, jak wymiękłeś przy zadaniu „${t.text}”? To może na razie szukasz koleżanki na SMS-y, a nie dziewczyny?`,
       (t) => `Serio? Zadanie „${t.text}” Cię pokonało? Święty Mikołaj prędzej sam dostarczy prezenty kominem, niż Ty zagadasz, jak tak dalej pójdzie!`,
@@ -507,18 +469,17 @@
       (t) => `Wczoraj 0 punktów za „${t.text}”. Gdyby pewność siebie rosła od samego patrzenia w ekran telefonu, byłbyś już mistrzem podrywu!`
     ];
 
-    // --- STAN APLIKACJI (LOCALSTORAGE) ---
-    const STORAGE_KEY = 'advent_social_coach_state_v1';
+    const STORAGE_KEY = 'advent_social_coach_state_v2';
 
     function getDefaultState() {
       return {
         points: 105,
-        currentDay: 3, // dni od 3 do 27 (28 oznacza koniec kalendarza)
+        currentDay: 3,
         dayPhase: 'idle', // 'idle' | 'checkin_1' | 'checkin_2' | 'checkin_3' | 'select_task' | 'loading_task' | 'task_assigned'
         todayTaskId: null,
         todayChanged: false,
         usedTaskIds: [],
-        history: {}, // np. { 3: { taskId: 'B1', success: true, feeling: 'Super!' } }
+        history: {},
         tempYesterdaySuccess: null,
         tempYesterdayFeeling: null,
         usedRoastIndices: []
@@ -538,7 +499,7 @@
     }
 
     function getAvailableTasks() {
-      return ALL_TASKS.filter(t => !state.usedTaskIds.includes(t.id));
+      return ALL_TASKS.filter(t => !state.usedTaskIds.includes(t.id) && t.id !== state.todayTaskId);
     }
 
     function getUniqueRoast(task) {
@@ -552,7 +513,6 @@
       return ROAST_TEMPLATES[chosenIdx](task);
     }
 
-    // --- NAWIGACJA ---
     function switchTab(tab) {
       activeTab = tab;
       document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
@@ -560,10 +520,8 @@
       render();
     }
 
-    // --- LOGIKA PRZEPŁYWU DNIA ---
     function startDay() {
       if (state.currentDay === 3) {
-        // Pierwszy dzień (3 grudnia) nie ma wczorajszego wyzwania
         state.dayPhase = 'select_task';
       } else {
         state.dayPhase = 'checkin_1';
@@ -581,7 +539,6 @@
         state.points += 5;
       }
 
-      // Skreślamy wczorajsze zadanie z listy (nie może zostać przydzielone drugi raz)
       if (yesterdayTaskId && !state.usedTaskIds.includes(yesterdayTaskId)) {
         state.usedTaskIds.push(yesterdayTaskId);
       }
@@ -616,7 +573,6 @@
       render();
     }
 
-    // Wybór losowy
     function openRandomModal() {
       document.getElementById('randomModal').classList.remove('hidden');
     }
@@ -630,11 +586,9 @@
       const pool = getAvailableTasks();
       if (pool.length === 0) return alert("Brak dostępnych zadań!");
       const randomTask = pool[Math.floor(Math.random() * pool.length)];
-      // Losowy przydział = 0 pkt opłaty!
       assignTaskWithLoader(randomTask.id, 0, false);
     }
 
-    // Wykupienie konkretnego zadania
     function buySpecificTask(taskId, isChange = false) {
       const task = getTaskById(taskId);
       const cost = isChange ? 35 : CATEGORIES[task.cat].cost;
@@ -662,23 +616,19 @@
       saveState();
       render();
 
-      // Ładowanie 6 sekund (5-7 sekund zgodnie z wymogiem)
       setTimeout(() => {
         state.dayPhase = 'task_assigned';
         saveState();
         render();
-      }, 6000);
+      }, 5000);
     }
 
-    // Zakończenie dnia (przejście do następnego dnia w kalendarzu)
     function finishCurrentDay() {
-      // Skreślamy dzisiejsze zadanie z listy na koniec dnia
       if (state.todayTaskId && !state.usedTaskIds.includes(state.todayTaskId)) {
         state.usedTaskIds.push(state.todayTaskId);
       }
 
       if (state.currentDay >= 27) {
-        // Ostatni dzień (27 grudnia) - od razu rozliczamy go przez checkin_1
         state.currentDay = 28;
         state.dayPhase = 'checkin_1';
       } else {
@@ -691,7 +641,6 @@
       render();
     }
 
-    // --- RENDEROWANIE WIDOKÓW ---
     function render() {
       document.getElementById('ptsDisplay').textContent = state.points;
       const container = document.getElementById('appContainer');
@@ -706,7 +655,6 @@
         return;
       }
 
-      // Zakładka DZIŚ
       if (state.dayPhase === 'finished') {
         container.innerHTML = `
           <div class="card" style="text-align:center;">
@@ -714,6 +662,28 @@
             <p>Dotarłeś do końca wyzwania (3–27 grudnia). Sprawdź swoje wyniki w zakładce Statystyki!</p>
             <p style="font-size:1.3rem; color:var(--gold); font-weight:bold;">Twój wynik końcowy: ${state.points} pkt</p>
             <button class="btn btn-outline" onclick="switchTab('stats')">Zobacz podsumowanie</button>
+          </div>
+        `;
+        return;
+      }
+
+      // Jeśli zadanie jest już przypisane na dziś, użytkownik widzi je cały dzień!
+      if (state.todayTaskId && (state.dayPhase === 'idle' || state.dayPhase === 'task_assigned')) {
+        state.dayPhase = 'task_assigned';
+        const task = getTaskById(state.todayTaskId);
+        const changeBtnHtml = !state.todayChanged
+          ? `<button class="btn btn-outline" onclick="switchTab('tasks')">🔄 Zmień zadanie na inne (koszt: 35 pkt)</button>`
+          : `<p style="font-size:0.85rem; color:var(--text-muted); text-align:center;">Wykorzystałeś już dzisiejszą zmianę zadania.</p>`;
+
+        container.innerHTML = `
+          <div class="card">
+            <h2>🎁 Twoje zadanie na dziś (${state.currentDay} grudnia)</h2>
+            <div class="assigned-box">
+              <div class="task-code-big">${task.id}</div>
+              <div class="task-desc-small">${task.text}</div>
+            </div>
+            <button class="btn btn-primary" onclick="finishCurrentDay()">🌙 Zakończ dzisiejszy dzień (skreśl zadanie)</button>
+            ${changeBtnHtml}
           </div>
         `;
         return;
@@ -817,29 +787,8 @@
           </div>
         `;
       }
-
-      else if (state.dayPhase === 'task_assigned') {
-        const task = getTaskById(state.todayTaskId);
-        const changeBtnHtml = !state.todayChanged
-          ? `<button class="btn btn-outline" onclick="switchTab('tasks')">🔄 Zmień zadanie na inne (koszt: 35 pkt)</button>`
-          : `<p style="font-size:0.85rem; color:var(--text-muted); text-align:center;">Wykorzystałeś już dzisiejszą zmianę zadania.</p>`;
-
-        container.innerHTML = `
-          <div class="card">
-            <h2>🎁 Twoje zadanie na ${state.currentDay} grudnia</h2>
-            <div class="assigned-box">
-              <div class="check-circle">✓</div>
-              <div class="task-code-big">${task.id}</div>
-              <div class="task-desc-small">${task.text}</div>
-            </div>
-            <button class="btn btn-primary" onclick="finishCurrentDay()">🌙 Zakończ dzisiejszy dzień (skreśl zadanie)</button>
-            ${changeBtnHtml}
-          </div>
-        `;
-      }
     }
 
-    // --- WIDOK LISTY WSZYSTKICH ZADAŃ ---
     function renderTasksList(container) {
       const isBuyingMode = (state.dayPhase === 'select_task');
       const isChangingMode = (state.dayPhase === 'task_assigned' && !state.todayChanged);
@@ -848,7 +797,7 @@
       if (isBuyingMode) {
         banner = `<div class="card" style="border-color:var(--gold);"><p style="margin:0;">🛒 <strong>Tryb wyboru zadania na dziś:</strong> Kliknij „Wybierz”, aby wykupić konkretne zadanie w cenie jego kategorii.</p></div>`;
       } else if (isChangingMode) {
-        banner = `<div class="card" style="border-color:var(--gold);"><p style="margin:0;">🔄 <strong>Zmiana dzisiejszego zadania:</strong> Możesz podmienić przydzielone zadanie na dowolne inne za stałą opłatą <strong>35 pkt</strong>.</p></div>`;
+        banner = `<div class="card" style="border-color:var(--gold);"><p style="margin:0;">🔄 <strong>Zmiana dzisiejszego zadania:</strong> Możesz podmienić przydzielone zadanie na dowolne inne za stałą opłatę <strong>35 pkt</strong>.</p></div>`;
       }
 
       let html = banner;
@@ -884,7 +833,6 @@
       container.innerHTML = html;
     }
 
-    // --- WIDOK STATYSTYK ---
     function renderStats(container) {
       const entries = Object.values(state.history).filter(h => h.success !== null);
       const successCount = entries.filter(h => h.success === true).length;
@@ -931,14 +879,12 @@
       }
     }
 
-    // Rejestracja Service Workera dla PWA
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
-    // Start
     render();
   </script>
 </body>
